@@ -1,12 +1,12 @@
 import datetime as dt
 from typing import Any, Dict
-from airflow import DAG
-from airflow.operators.python import PythonOperator
+from airflow.providers.standard.operators.python import PythonOperator
+from airflow.sdk import DAG
 import requests
 
 dag = DAG(
     dag_id="ipinfo",
-    schedule_interval=dt.timedelta(minutes=10),
+    schedule=dt.timedelta(minutes=10),
     catchup=False,
     start_date=dt.datetime(year=2022, month=1, day=1),
 )
