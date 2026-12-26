@@ -4,7 +4,7 @@ default:
 # create requirements for docker-compose
 env:
     #!/usr/bin/env bash
-    mkdir -p ./dags ./logs ./plugins ./config
+    mkdir -p ./dags ./logs ./plugins ./config ./outputs
     echo -e "AIRFLOW_UID=$(id -u)" > .env
 
 # seed airflow.cfg with default values in config folder.

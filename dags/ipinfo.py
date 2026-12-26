@@ -24,6 +24,6 @@ def _ipconfig(output_file_name: str):
 ipconfig = PythonOperator(
     task_id="request_ip_country",
     python_callable=_ipconfig,
-    op_kwargs={"output_file_name": "/outputs/{{ ts_nodash }}.txt"},
+    op_kwargs={"output_file_name": "/outputs/{{ dag_run.run_after | ts_nodash }}.txt"},
     dag=dag,
 )
